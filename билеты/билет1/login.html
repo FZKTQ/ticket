@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Авторизация — Telegram-бот салона красоты</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 24px 28px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 400px;
+      box-sizing: border-box;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #0f172a;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    select, input, button {
+      width: 100%;
+      padding: 9px 10px;
+      margin-top: 5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 16px;
+      background: #1f6feb;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1a5cd7;
+    }
+    .msg {
+      margin-top: 12px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .err { color: #cf222e; }
+    .ok { color: #1a7f37; }
+    .footer-link {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .footer-link a {
+      color: #1f6feb;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Вход в ИС «Telegram-бот салона красоты»</h2>
+
+    <label for="role">Выберите роль:</label>
+    <select id="role">
+      <option value="Мастер">Мастер</option>
+      <option value="Пользователь">Пользователь</option>
+    </select>
+
+    <label for="login">Логин:</label>
+    <input id="login" type="text" placeholder="Введите логин">
+
+    <label for="password">Пароль:</label>
+    <input id="password" type="password" placeholder="Введите пароль">
+
+    <button id="loginBtn" type="button">Войти</button>
+    <p id="loginMsg" class="msg"></p>
+
+    <div class="footer-link">
+      <a href="add.html">Перейти к добавлению отзывов →</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const role = document.getElementById("role").value;
+      const login = document.getElementById("login").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const msg = document.getElementById("loginMsg");
+
+      if (!login || !password) {
+        msg.className = "msg err";
+        msg.textContent = "Ошибка: заполните логин и пароль.";
+        return;
+      }
+
+      msg.className = "msg ok";
+      msg.textContent = `Вход выполнен. Роль: «${role}», логин: ${login}.`;
+    });
+  </script>
+</body>
+</html>
